@@ -3,7 +3,6 @@ import { LucideArrowUp, LucideMoon, LucideSun } from '@lucide/angular';
 import {
   KButtonDirective,
   KDialogService,
-  KScrollFade,
   KSeparatorDirective,
   KSheetService,
   KToastService,
@@ -30,7 +29,6 @@ import { WorkIndexComponent } from './components/work-index.component';
     ContactSectionComponent,
     KButtonDirective,
     KSeparatorDirective,
-    KScrollFade,
     LucideArrowUp,
     LucideMoon,
     LucideSun,
@@ -48,32 +46,32 @@ import { WorkIndexComponent } from './components/work-index.component';
 
       <footer class="mx-auto max-w-7xl px-6 pb-12 sm:px-10 lg:px-12">
         <hr k-separator class="mb-8" />
-        <k-scroll-fade>
-          <div class="flex flex-wrap items-center justify-between gap-4 text-xs text-foreground">
-            <div class="flex items-center gap-3">
-              <span class="font-serif text-base italic text-foreground">{{ profile.brand }}</span>
-              <span>·</span>
-              <span>Built with Angular &amp; Kobo UI (Slate)</span>
-            </div>
-
-            <div class="flex items-center gap-2">
-              <button k-button variant="ghost" size="sm" (click)="theme.toggleDark()">
-                @if (theme.isDark()) {
-                  <svg lucideSun [size]="14"></svg>
-                  <span>Light mode</span>
-                } @else {
-                  <svg lucideMoon [size]="14"></svg>
-                  <span>Dark mode</span>
-                }
-              </button>
-
-              <button k-button variant="ghost" size="sm" (click)="scrollToSection('hero')">
-                <span>Back to top</span>
-                <svg lucideArrowUp [size]="14"></svg>
-              </button>
-            </div>
+        <div
+          class="flex flex-col items-start justify-between gap-4 text-xs text-foreground sm:flex-row sm:flex-wrap sm:items-center"
+        >
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="font-serif text-base italic text-foreground">{{ profile.brand }}</span>
+            <span>·</span>
+            <span>Built with Angular &amp; Kobo UI (Slate)</span>
           </div>
-        </k-scroll-fade>
+
+          <div class="flex items-center gap-2">
+            <button k-button variant="ghost" size="sm" (click)="theme.toggleDark()">
+              @if (theme.isDark()) {
+                <svg lucideSun [size]="14"></svg>
+                <span>Light mode</span>
+              } @else {
+                <svg lucideMoon [size]="14"></svg>
+                <span>Dark mode</span>
+              }
+            </button>
+
+            <button k-button variant="ghost" size="sm" (click)="scrollToSection('hero')">
+              <span>Back to top</span>
+              <svg lucideArrowUp [size]="14"></svg>
+            </button>
+          </div>
+        </div>
       </footer>
     </div>
   `,

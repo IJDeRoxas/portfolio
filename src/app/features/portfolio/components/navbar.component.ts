@@ -55,43 +55,53 @@ interface NavSheetData {
       role="dialog"
       aria-modal="true"
       aria-label="Navigation menu"
-      class="flex h-full flex-col justify-between p-6"
+      class="flex h-full w-[88vw] max-w-sm flex-col justify-between p-6"
     >
       <div>
-        <k-sheet-header class="flex flex-row items-center justify-between">
-          <k-sheet-title class="font-serif text-2xl italic tracking-tight">
-            {{ profile.brand }}
-          </k-sheet-title>
-          <button k-button variant="ghost" size="icon-sm" kSheetClose aria-label="Close navigation">
-            <svg lucideX [size]="16"></svg>
-          </button>
-        </k-sheet-header>
-
-        <k-sheet-content class="mt-8 flex flex-col gap-2">
-          @for (item of links; track item.id) {
+        <k-sheet-header>
+          <div class="flex flex-row items-center justify-between gap-4">
+            <k-sheet-title>
+              <span class="font-serif text-2xl italic tracking-tight">{{ profile.brand }}</span>
+            </k-sheet-title>
             <button
               k-button
               variant="ghost"
-              class="h-12 w-full justify-between px-2 text-base font-medium"
+              size="icon-sm"
               kSheetClose
-              (click)="config.data?.onNavigate(item.id)"
+              aria-label="Close navigation"
             >
-              <span>{{ item.label }}</span>
-              <svg lucideArrowUpRight [size]="16" class="text-muted-foreground"></svg>
+              <svg lucideX [size]="16"></svg>
             </button>
-            <hr k-separator />
-          }
+          </div>
+        </k-sheet-header>
 
-          <button
-            k-button
-            variant="outline"
-            class="mt-4 w-full justify-start gap-2"
-            kSheetClose
-            (click)="config.data?.onOpenCommand()"
-          >
-            <svg lucideCommand [size]="15"></svg>
-            <span>Quick Command Palette</span>
-          </button>
+        <k-sheet-content>
+          <div class="mt-8 flex flex-col gap-2">
+            @for (item of links; track item.id) {
+              <button
+                k-button
+                variant="ghost"
+                class="h-12 w-full justify-between px-2 text-base font-medium"
+                kSheetClose
+                (click)="config.data?.onNavigate(item.id)"
+              >
+                <span>{{ item.label }}</span>
+                <svg lucideArrowUpRight [size]="16" class="text-muted-foreground"></svg>
+              </button>
+              <hr k-separator />
+            }
+
+            <button
+              k-button
+              variant="outline"
+              class="mt-4 w-full justify-start gap-2"
+              kSheetClose
+              (click)="config.data?.onOpenCommand()"
+            >
+              <svg lucideCommand [size]="15"></svg>
+              <span>Quick Command Palette</span>
+            </button>
+          </div>
         </k-sheet-content>
       </div>
 
@@ -132,16 +142,20 @@ export class MobileNavSheetComponent {
     <header
       class="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-md transition-colors"
     >
-      <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 sm:px-10 lg:px-12">
+      <div
+        class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-10 lg:px-12"
+      >
         <a
           href="#hero"
           (click)="scrollTo($event, 'hero')"
-          class="group inline-flex items-center gap-2.5 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+          class="group inline-flex min-w-0 items-center gap-2.5 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
         >
           <span
-            class="inline-block h-2.5 w-2.5 rounded-full bg-primary transition-transform duration-300 group-hover:scale-125"
+            class="inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-primary transition-transform duration-300 group-hover:scale-125"
           ></span>
-          <span class="font-serif text-2xl italic tracking-tight">{{ profile.brand }}</span>
+          <span class="truncate font-serif text-xl italic tracking-tight sm:text-2xl">{{
+            profile.brand
+          }}</span>
         </a>
 
         <k-navigation-menu class="hidden md:flex items-center gap-1">
@@ -159,7 +173,7 @@ export class MobileNavSheetComponent {
           }
         </k-navigation-menu>
 
-        <div class="flex items-center gap-2">
+        <div class="flex shrink-0 items-center gap-1 sm:gap-2">
           <button
             k-button
             variant="outline"

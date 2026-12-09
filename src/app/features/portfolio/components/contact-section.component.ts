@@ -57,14 +57,21 @@ import { RevealOnScrollDirective } from '../directives/reveal-on-scroll.directiv
     RevealOnScrollDirective,
   ],
   template: `
-    <section id="contact" appRevealOnScroll class="mx-auto max-w-7xl px-6 py-20 sm:px-10 sm:py-28 lg:px-12">
+    <section
+      id="contact"
+      appRevealOnScroll
+      class="mx-auto max-w-7xl px-6 py-20 sm:px-10 sm:py-28 lg:px-12"
+    >
       <hr k-separator class="mb-16" />
 
-      <div class="grid gap-14 lg:grid-cols-12">
+      <div class="grid gap-12 lg:grid-cols-2 lg:gap-16">
         <!-- Left column: Direct invitation + social index -->
-        <div class="space-y-8 lg:col-span-5">
+        <div class="space-y-8">
           <div class="space-y-3">
-            <span k-muted class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest">
+            <span
+              k-muted
+              class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest"
+            >
               <svg lucideMail [size]="13"></svg>
               <span>Get in Touch</span>
             </span>
@@ -72,12 +79,18 @@ import { RevealOnScrollDirective } from '../directives/reveal-on-scroll.directiv
               Let's build something lively together.
             </h2>
             <p k-p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Whether you need an Angular frontend, a Phoenix LiveView app, a NestJS API, or something that pushes the browser further than it should go — drop a note anytime.
+              Whether you need an Angular frontend, a Phoenix LiveView app, a NestJS API, or
+              something that pushes the browser further than it should go — drop a note anytime.
             </p>
           </div>
 
-          <div class="flex flex-wrap items-center gap-3">
-            <button k-button variant="outline" (click)="copyEmail()">
+          <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <button
+              k-button
+              variant="outline"
+              class="h-11 w-full justify-center sm:h-10 sm:w-auto"
+              (click)="copyEmail()"
+            >
               @if (copied()) {
                 <svg lucideCheck [size]="15"></svg>
                 <span>Email copied</span>
@@ -96,33 +109,35 @@ import { RevealOnScrollDirective } from '../directives/reveal-on-scroll.directiv
                 [href]="link.url"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="group flex items-center justify-between py-3.5 text-sm transition-colors hover:text-foreground"
+                class="group flex items-center justify-between gap-3 py-3.5 text-sm transition-colors hover:text-foreground"
                 [kTooltip]="'Open ' + link.label"
                 kTooltipSide="left"
               >
-                <span class="inline-flex items-center gap-3 font-medium text-foreground">
+                <span class="inline-flex shrink-0 items-center gap-3 font-medium text-foreground">
                   @switch (link.icon) {
                     @case ('git-branch') {
-                      <svg lucideGitBranch [size]="15" class="text-muted-foreground"></svg>
+                      <svg lucideGitBranch [size]="15" class="shrink-0 text-muted-foreground"></svg>
                     }
                     @case ('at-sign') {
-                      <svg lucideAtSign [size]="15" class="text-muted-foreground"></svg>
+                      <svg lucideAtSign [size]="15" class="shrink-0 text-muted-foreground"></svg>
                     }
                     @case ('globe') {
-                      <svg lucideGlobe [size]="15" class="text-muted-foreground"></svg>
+                      <svg lucideGlobe [size]="15" class="shrink-0 text-muted-foreground"></svg>
                     }
                     @default {
-                      <svg lucideMail [size]="15" class="text-muted-foreground"></svg>
+                      <svg lucideMail [size]="15" class="shrink-0 text-muted-foreground"></svg>
                     }
                   }
                   <span>{{ link.label }}</span>
                 </span>
-                <span class="inline-flex items-center gap-2 font-mono text-xs text-muted-foreground group-hover:text-foreground">
-                  <span>{{ link.handle }}</span>
+                <span
+                  class="inline-flex min-w-0 items-center gap-2 font-mono text-xs text-muted-foreground group-hover:text-foreground"
+                >
+                  <span class="truncate">{{ link.handle }}</span>
                   <svg
                     lucideArrowUpRight
                     [size]="14"
-                    class="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    class="shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   ></svg>
                 </span>
               </a>
@@ -135,7 +150,7 @@ import { RevealOnScrollDirective } from '../directives/reveal-on-scroll.directiv
         <form
           [formGroup]="contactForm"
           (ngSubmit)="onSubmit()"
-          class="space-y-6 lg:col-span-7"
+          class="flex flex-col gap-5"
           novalidate
         >
           <input
@@ -146,7 +161,7 @@ import { RevealOnScrollDirective } from '../directives/reveal-on-scroll.directiv
             autocomplete="off"
             aria-hidden="true"
           />
-          <div class="grid gap-6 sm:grid-cols-2">
+          <div class="grid gap-5 sm:grid-cols-2">
             <k-form-field [control]="contactForm.controls.name">
               <label k-label for="contact-name">Your name</label>
               <input
@@ -154,6 +169,7 @@ import { RevealOnScrollDirective } from '../directives/reveal-on-scroll.directiv
                 id="contact-name"
                 type="text"
                 formControlName="name"
+                class="h-11 sm:h-10"
                 placeholder="Alex Chen"
               />
               @if (contactForm.controls.name.invalid && contactForm.controls.name.touched) {
@@ -168,6 +184,7 @@ import { RevealOnScrollDirective } from '../directives/reveal-on-scroll.directiv
                 id="contact-email"
                 type="email"
                 formControlName="email"
+                class="h-11 sm:h-10"
                 placeholder="you@domain.com"
               />
               @if (contactForm.controls.email.invalid && contactForm.controls.email.touched) {
@@ -198,12 +215,12 @@ import { RevealOnScrollDirective } from '../directives/reveal-on-scroll.directiv
             }
           </k-form-field>
 
-          <div class="flex items-center justify-end gap-3 pt-2">
+          <div class="flex pt-1">
             <button
               k-button
               type="submit"
               variant="default"
-              size="lg"
+              class="h-11 w-full justify-center sm:ml-auto sm:h-10 sm:w-auto"
             >
               <svg lucideSend [size]="15"></svg>
               <span>Send Message</span>
@@ -256,7 +273,10 @@ export class ContactSectionComponent {
   onSubmit(): void {
     if (this.contactForm.invalid) {
       this.contactForm.markAllAsTouched();
-      this.toast.warning('Check the highlighted fields', 'Please fill out your name, email, and message.');
+      this.toast.warning(
+        'Check the highlighted fields',
+        'Please fill out your name, email, and message.',
+      );
       return;
     }
 
@@ -274,10 +294,7 @@ export class ContactSectionComponent {
     // `keepalive` lets the request finish even if the visitor closes the tab.
     const now = Date.now();
     if (now - this.lastSentAt < ContactSectionComponent.RESEND_COOLDOWN_MS) {
-      this.toast.warning(
-        'Just sent one',
-        'Give it a few seconds before sending another message.'
-      );
+      this.toast.warning('Just sent one', 'Give it a few seconds before sending another message.');
       return;
     }
     this.lastSentAt = now;
@@ -317,7 +334,7 @@ export class ContactSectionComponent {
         this.contactForm.setValue({ name: senderName, email: senderEmail, message, honey: '' });
         this.toast.error(
           "Couldn't deliver your message",
-          'It may not have gone through — try again, or copy the email above and reach out directly.'
+          'It may not have gone through — try again, or copy the email above and reach out directly.',
         );
       });
   }

@@ -31,7 +31,9 @@ import { ProjectSlideKind } from '../../../core/data/portfolio.data';
         style="background-image: linear-gradient(to right, hsl(var(--border)) 1px, transparent 1px), linear-gradient(to bottom, hsl(var(--border)) 1px, transparent 1px); background-size: 28px 28px;"
       ></div>
 
-      <div class="relative z-10 flex items-center justify-between text-xs font-mono text-muted-foreground">
+      <div
+        class="relative z-10 flex items-center justify-between text-xs font-mono text-muted-foreground"
+      >
         <span class="inline-flex items-center gap-1.5">
           @switch (kind()) {
             @case ('motion-canvas') {
@@ -67,11 +69,15 @@ import { ProjectSlideKind } from '../../../core/data/portfolio.data';
           @case ('motion-canvas') {
             <div class="flex w-full max-w-xs flex-col gap-3">
               <div class="flex items-center gap-3">
-                <span class="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                <span
+                  class="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground"
+                >
                   <svg lucidePlay [size]="14"></svg>
                 </span>
                 <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-border">
-                  <div class="h-full w-2/3 rounded-full bg-primary transition-all duration-700"></div>
+                  <div
+                    class="h-full w-2/3 rounded-full bg-primary transition-all duration-700"
+                  ></div>
                 </div>
               </div>
               <div class="grid grid-cols-4 gap-2 pt-1">
@@ -88,7 +94,9 @@ import { ProjectSlideKind } from '../../../core/data/portfolio.data';
                 <div class="h-2 w-8 rounded bg-primary"></div>
                 <div class="mt-2 h-1.5 w-12 rounded bg-muted-foreground/30"></div>
               </div>
-              <div class="h-16 rounded-md border border-border bg-primary p-2 text-primary-foreground">
+              <div
+                class="h-16 rounded-md border border-border bg-primary p-2 text-primary-foreground"
+              >
                 <div class="h-2 w-8 rounded bg-primary-foreground/80"></div>
                 <div class="mt-2 h-1.5 w-12 rounded bg-primary-foreground/40"></div>
               </div>
@@ -99,7 +107,9 @@ import { ProjectSlideKind } from '../../../core/data/portfolio.data';
             </div>
           }
           @case ('data-stream') {
-            <div class="flex w-full max-w-xs flex-col gap-2 font-mono text-[11px] text-muted-foreground">
+            <div
+              class="flex w-full max-w-xs flex-col gap-2 font-mono text-[11px] text-muted-foreground"
+            >
               <div class="flex items-center justify-between border-b border-border pb-1.5">
                 <span class="text-foreground">edge.tokyo-01</span>
                 <span>0.42 ms</span>
@@ -139,7 +149,9 @@ import { ProjectSlideKind } from '../../../core/data/portfolio.data';
         }
       </div>
 
-      <div class="relative z-10 flex items-center justify-between gap-4 text-xs text-muted-foreground">
+      <div
+        class="relative z-10 flex items-center justify-between gap-4 text-xs text-muted-foreground"
+      >
         <span class="min-w-0 truncate">{{ label() }}</span>
         <span class="shrink-0 font-mono">SLATE</span>
       </div>

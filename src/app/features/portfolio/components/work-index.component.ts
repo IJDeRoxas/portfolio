@@ -37,11 +37,18 @@ import { ProjectVisualComponent } from './project-visual.component';
     RevealOnScrollDirective,
   ],
   template: `
-    <section id="work" appRevealOnScroll class="mx-auto max-w-7xl px-6 py-20 sm:px-10 sm:py-28 lg:px-12">
+    <section
+      id="work"
+      appRevealOnScroll
+      class="mx-auto max-w-7xl px-6 py-20 sm:px-10 sm:py-28 lg:px-12"
+    >
       <!-- Header + Category Switcher (no badges) -->
       <div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
         <div class="space-y-2">
-          <span k-muted class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest">
+          <span
+            k-muted
+            class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest"
+          >
             <svg lucideLayers [size]="13"></svg>
             <span>Selected Work</span>
           </span>
@@ -54,6 +61,7 @@ import { ProjectVisualComponent } from './project-visual.component';
           type="single"
           variant="outline"
           size="sm"
+          class="flex-wrap justify-start sm:justify-end"
           [value]="activeCategory()"
           (valueChange)="onCategoryChange($event)"
           aria-label="Filter projects by category"
@@ -73,32 +81,45 @@ import { ProjectVisualComponent } from './project-visual.component';
         @for (project of filteredProjects(); track project.id) {
           <button
             type="button"
-            class="group grid w-full grid-cols-1 items-center gap-3 py-6 text-left transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:grid-cols-12 sm:gap-6 sm:px-3"
+            class="group flex w-full items-start gap-4 py-6 text-left transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:grid sm:grid-cols-12 sm:items-center sm:gap-6 sm:px-3"
             [kHoverCardTrigger]="previewTemplate"
             [openDelay]="180"
             [closeDelay]="100"
             (click)="openProject(project)"
           >
-            <span class="font-mono text-xs text-muted-foreground sm:col-span-1">
+            <span
+              class="mt-0.5 shrink-0 font-mono text-xs text-muted-foreground sm:col-span-1 sm:mt-0"
+            >
               {{ project.index }}
             </span>
 
-            <div class="sm:col-span-6">
-              <div class="text-lg font-semibold tracking-tight text-foreground transition-transform duration-200 group-hover:translate-x-1 sm:text-xl">
+            <div class="min-w-0 flex-1 sm:col-span-6">
+              <div
+                class="text-lg font-semibold tracking-tight text-foreground transition-transform duration-200 group-hover:translate-x-1 sm:text-xl"
+              >
                 {{ project.title }}
               </div>
-              <p class="mt-1 text-sm text-muted-foreground">
+              <p class="mt-1 text-pretty text-sm text-muted-foreground">
                 {{ project.summary }}
               </p>
+
+              <!-- Meta + tap affordance stay visible on phones -->
+              <div
+                class="mt-2 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground sm:hidden"
+              >
+                <span class="font-medium text-foreground/80">{{ project.discipline }}</span>
+                <span class="text-border">·</span>
+                <span class="font-mono">{{ project.year }}</span>
+              </div>
             </div>
 
-            <div class="text-xs text-muted-foreground sm:col-span-4 sm:text-right">
+            <div class="hidden text-xs text-muted-foreground sm:col-span-4 sm:block sm:text-right">
               <span class="font-medium text-foreground/80">{{ project.discipline }}</span>
               <span class="mx-2 text-border">·</span>
               <span class="font-mono">{{ project.year }}</span>
             </div>
 
-            <div class="hidden justify-end sm:col-span-1 sm:flex">
+            <div class="flex shrink-0 justify-end sm:col-span-1">
               <span
                 class="inline-flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition-all duration-200 group-hover:bg-primary group-hover:text-primary-foreground"
               >

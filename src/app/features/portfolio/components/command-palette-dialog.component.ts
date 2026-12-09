@@ -61,7 +61,7 @@ export interface CommandPaletteData {
     <k-dialog size="default" class="w-[min(92vw,34rem)] max-w-xl overflow-hidden p-0">
       <k-command [(value)]="query">
         <k-command-input placeholder="Jump to a section, project, or action..." />
-        <k-command-list class="max-h-80">
+        <k-command-list class="max-h-[min(60vh,20rem)]">
           @if (!hasMatches()) {
             <k-command-empty>No matching destinations found.</k-command-empty>
           }
@@ -116,8 +116,10 @@ export interface CommandPaletteData {
             </k-command-group>
           }
         </k-command-list>
-        <k-command-footer class="flex items-center justify-between gap-4 border-t border-border px-3 py-2.5 text-xs text-muted-foreground">
-          <span>Use arrows to move, enter to select</span>
+        <k-command-footer
+          class="flex items-center justify-between gap-4 border-t border-border px-3 py-2.5 text-xs text-muted-foreground"
+        >
+          <span class="hidden sm:inline">Use arrows to move, enter to select</span>
           <span class="inline-flex items-center gap-1">
             <kbd k-kbd>Esc</kbd>
             <span>to close</span>
@@ -171,7 +173,7 @@ export class CommandPaletteDialogComponent {
       (p) =>
         p.title.toLowerCase().includes(q) ||
         p.discipline.toLowerCase().includes(q) ||
-        p.summary.toLowerCase().includes(q)
+        p.summary.toLowerCase().includes(q),
     );
   });
 
@@ -179,7 +181,7 @@ export class CommandPaletteDialogComponent {
     const q = this.query().trim().toLowerCase();
     if (!q) return this.actions();
     return this.actions().filter(
-      (a) => a.label.toLowerCase().includes(q) || a.hint.toLowerCase().includes(q)
+      (a) => a.label.toLowerCase().includes(q) || a.hint.toLowerCase().includes(q),
     );
   });
 
@@ -187,7 +189,7 @@ export class CommandPaletteDialogComponent {
     () =>
       this.filteredSections().length > 0 ||
       this.filteredProjects().length > 0 ||
-      this.filteredActions().length > 0
+      this.filteredActions().length > 0,
   );
 
   navigateTo(sectionId: string): void {

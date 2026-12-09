@@ -1,13 +1,13 @@
 /* --- Kobo UI Tailwind CSS v4 Configuration --- */
-@import "tailwindcss";
+@import 'tailwindcss';
 @source "../node_modules/kobo-ui/fesm2022/kobo-ui.mjs";
-@import "./styles/tokens.css";
-@import "./styles/themes.css";
+@import './styles/tokens.css';
+@import './styles/themes.css';
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
   --color-primary: hsl(var(--primary));
   --color-primary-foreground: hsl(var(--primary-foreground));
@@ -61,11 +61,21 @@ html {
   }
 }
 
-/* Lively ambient mesh glow using semantic tokens only */
+/* Editorial ambient mesh glow using semantic tokens only */
 .slate-ambient-glow {
   background:
     radial-gradient(60% 50% at 18% 12%, hsl(var(--muted) / 0.9) 0%, transparent 70%),
     radial-gradient(45% 45% at 82% 24%, hsl(var(--accent) / 0.75) 0%, transparent 70%);
+}
+
+/* On phones the layout stacks vertically — tighten the glow so it hugs the
+   content instead of spanning the full-width section. */
+@media (max-width: 639px) {
+  .slate-ambient-glow {
+    background:
+      radial-gradient(40% 32% at 18% 10%, hsl(var(--muted) / 0.7) 0%, transparent 70%),
+      radial-gradient(30% 30% at 82% 20%, hsl(var(--accent) / 0.55) 0%, transparent 70%);
+  }
 }
 
 /* Editorial scroll-reveal animation */
@@ -157,8 +167,10 @@ html {
   animation: satelliteBob 4.2s ease-in-out infinite;
 }
 
-@keyframes bubbleRisePop {
-  0% {
+/* Two identical keyframe sets: swapping the animation-name restarts the pop
+   without re-creating the DOM node (avoids Angular NG0956 tracking warnings). */
+@keyframes bubbleRisePopA {
+  from {
     opacity: 0;
     transform: scale(0.45);
   }
@@ -178,17 +190,52 @@ html {
     opacity: 0.92;
     transform: scale(1.12);
   }
-  100% {
+  to {
     opacity: 0;
     transform: scale(0.35);
   }
 }
 
-.bubble-rise-pop {
-  animation-name: bubbleRisePop;
+@keyframes bubbleRisePopB {
+  from {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+  16% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  26% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  90% {
+    opacity: 0.92;
+    transform: scale(1.12);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+}
+
+.bubble-rise-pop-a,
+.bubble-rise-pop-b {
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   animation-iteration-count: 1;
   animation-fill-mode: both;
+}
+
+.bubble-rise-pop-a {
+  animation-name: bubbleRisePopA;
+}
+
+.bubble-rise-pop-b {
+  animation-name: bubbleRisePopB;
 }
 
 @keyframes marqueeSlide {
@@ -225,7 +272,8 @@ html {
   .planet-orbit,
   .aura-pulse,
   .satellite-bob,
-  .bubble-rise-pop,
+  .bubble-rise-pop-a,
+  .bubble-rise-pop-b,
   .marquee-track {
     animation: none;
     opacity: 1;
@@ -240,10 +288,15 @@ k-carousel-item {
   min-width: 0;
 }
 
+k-resizable-panel-group {
+  display: block;
+}
+
 k-resizable-panel {
   display: flex;
   flex: 1 1 0%;
   min-width: 0;
+  min-height: 0;
   height: 100%;
 }
 
@@ -251,6 +304,12 @@ k-resizable-handle {
   display: flex;
   align-items: stretch;
   height: 100%;
+}
+
+/* Stacked (mobile) panels: never stretch to the full group height. */
+k-resizable-panel-group[data-panel-group-direction='vertical'] k-resizable-panel,
+k-resizable-panel-group[data-panel-group-direction='vertical'] k-resizable-handle {
+  height: auto;
 }
 
 .scrollbar-hide {

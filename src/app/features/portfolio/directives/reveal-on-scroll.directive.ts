@@ -32,7 +32,7 @@ export class RevealOnScrollDirective implements OnInit, OnDestroy {
           }
         }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -24px 0px' }
+      { threshold: 0.12, rootMargin: '0px 0px -24px 0px' },
     );
 
     this.observer.observe(node);
