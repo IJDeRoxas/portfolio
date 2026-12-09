@@ -61,8 +61,7 @@ export const PORTFOLIO_PROFILE = {
   githubUrl: 'https://github.com/IJDeRoxas',
   avatarUrl: 'https://avatars.githubusercontent.com/u/130420879?v=4',
   roleHeadline: 'Software Engineer — TypeScript · Elixir · C#',
-  heroLead:
-    'I build websites and apps that people actually enjoy using — fast, reliable, and thoughtfully crafted, with a soft spot for open source.',
+  heroLead: 'Build, break, fix, repeat — then ship.',
   availability: 'Open to collaborations and interesting engineering work',
   location: 'Makati, Philippines',
   email: 'irishjohnderoxas@gmail.com',

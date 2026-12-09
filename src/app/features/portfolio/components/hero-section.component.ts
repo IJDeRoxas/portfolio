@@ -103,9 +103,9 @@ const ORBIT_SLOTS: readonly OrbitSlotConfig[] = [
             </p>
 
             <h1 k-h1 class="text-4xl font-semibold leading-[1.06] tracking-tight sm:text-5xl xl:text-6xl">
-              Building software that's
-              <span class="font-serif font-normal italic">simple</span>,
-              sturdy, and made for people.
+              Boring, in the
+              <span class="font-serif font-normal italic">best possible</span>
+              way.
             </h1>
 
             <p k-lead class="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg xl:text-xl">
