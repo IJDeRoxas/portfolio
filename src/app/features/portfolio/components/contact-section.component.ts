@@ -146,7 +146,7 @@ import { RevealOnScrollDirective } from '../directives/reveal-on-scroll.directiv
             aria-hidden="true"
           />
           <div class="grid gap-6 sm:grid-cols-2">
-            <k-form-field>
+            <k-form-field [control]="contactForm.controls.name">
               <label k-label for="contact-name">Your name</label>
               <input
                 k-input
@@ -160,7 +160,7 @@ import { RevealOnScrollDirective } from '../directives/reveal-on-scroll.directiv
               }
             </k-form-field>
 
-            <k-form-field>
+            <k-form-field [control]="contactForm.controls.email">
               <label k-label for="contact-email">Email address</label>
               <input
                 k-input
@@ -175,7 +175,7 @@ import { RevealOnScrollDirective } from '../directives/reveal-on-scroll.directiv
             </k-form-field>
           </div>
 
-          <k-form-field>
+          <k-form-field [control]="contactForm.controls.message">
             <label k-label for="contact-message">Project or idea</label>
             <textarea
               k-textarea
