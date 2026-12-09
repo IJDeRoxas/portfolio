@@ -2,7 +2,7 @@
 
 Personal portfolio site built with [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0 and [Kobo UI](https://github.com/bntlyr/kobo-ui).
 
-- **GitHub:** [@IrishJohnDeRoxas](https://github.com/IrishJohnDeRoxas)
+- **GitHub:** [@IJDeRoxas](https://github.com/IJDeRoxas)
 - **Featured project:** [SabioChess](https://sabiochess.com) — free, local-first chess analysis powered by Stockfish WASM
 
 ## Development server
