@@ -28,7 +28,7 @@ describe('App', () => {
 
   it('should define Irish John De Roxas portfolio data cleanly', () => {
     expect(PORTFOLIO_PROFILE.brand).toBe('Irish John De Roxas');
-    expect(PORTFOLIO_PROFILE.githubUrl).toBe('https://github.com/IrishJohnDeRoxas');
+    expect(PORTFOLIO_PROFILE.githubUrl).toBe('https://github.com/IJDeRoxas');
     expect(PORTFOLIO_PROJECTS.length).toBeGreaterThanOrEqual(3);
   });
 });

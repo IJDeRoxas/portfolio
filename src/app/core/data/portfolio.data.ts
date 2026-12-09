@@ -58,7 +58,7 @@ export const PORTFOLIO_PROFILE = {
   brand: 'Irish John De Roxas',
   fullName: 'Irish John De Roxas',
   initials: 'ID',
-  githubUrl: 'https://github.com/IrishJohnDeRoxas',
+  githubUrl: 'https://github.com/IJDeRoxas',
   avatarUrl: 'https://avatars.githubusercontent.com/u/130420879?v=4',
   roleHeadline: 'Software Engineer — TypeScript · Elixir · C#',
   heroLead:
@@ -100,7 +100,7 @@ export const PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
     outcome:
       'Live at sabiochess.com with a published Chrome Web Store extension, open-sourced under GPL-3.0 — unlimited reviews, 100% private, completely free.',
     liveUrl: 'https://sabiochess.com',
-    repoUrl: 'https://github.com/IrishJohnDeRoxas/sabiochess',
+    repoUrl: 'https://github.com/IJDeRoxas/sabiochess',
     previewKind: 'data-stream',
     slides: [
       {
@@ -135,7 +135,7 @@ export const PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
     outcome:
       'Select any method from a live menu, feed it inputs, and see the returned value with exact execution time in milliseconds — no manual wiring for every test case.',
     liveUrl: '',
-    repoUrl: 'https://github.com/IrishJohnDeRoxas/MethodRunner',
+    repoUrl: 'https://github.com/IJDeRoxas/MethodRunner',
     previewKind: 'motion-canvas',
     slides: [
       {
@@ -170,7 +170,7 @@ export const PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
     outcome:
       'A solid working grasp of Elixir and Phoenix LiveView now applied in production consultancy work.',
     liveUrl: '',
-    repoUrl: 'https://github.com/IrishJohnDeRoxas/Pento',
+    repoUrl: 'https://github.com/IJDeRoxas/Pento',
     previewKind: 'editorial-grid',
     slides: [
       {
@@ -250,8 +250,8 @@ export const PORTFOLIO_SOCIALS: readonly SocialLink[] = [
   {
     id: 'github',
     label: 'GitHub',
-    handle: '@IrishJohnDeRoxas',
-    url: 'https://github.com/IrishJohnDeRoxas',
+    handle: '@IJDeRoxas',
+    url: 'https://github.com/IJDeRoxas',
     icon: 'git-branch',
   },
   {

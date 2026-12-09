@@ -164,7 +164,7 @@ const ORBIT_SLOTS: readonly OrbitSlotConfig[] = [
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Visit Irish John De Roxas on GitHub"
-                  kTooltip="Open @IrishJohnDeRoxas on GitHub"
+                  kTooltip="Open @IJDeRoxas on GitHub"
                   kTooltipSide="bottom"
                   class="float-gentle group relative block rounded-full border-2 border-border/90 bg-background/80 p-2 shadow-2xl backdrop-blur-sm transition-all duration-300 hover:border-primary/60 hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
