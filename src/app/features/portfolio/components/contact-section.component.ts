@@ -137,6 +137,14 @@ import { RevealOnScrollDirective } from '../directives/reveal-on-scroll.directiv
           class="space-y-6 lg:col-span-7"
           novalidate
         >
+          <input
+            type="text"
+            formControlName="honey"
+            class="absolute -left-[9999px] h-0 w-0 opacity-0"
+            tabindex="-1"
+            autocomplete="off"
+            aria-hidden="true"
+          />
           <div class="grid gap-6 sm:grid-cols-2">
             <k-form-field>
               <label k-label for="contact-name">Your name</label>
@@ -220,6 +228,8 @@ export class ContactSectionComponent {
       nonNullable: true,
       validators: [Validators.required, Validators.minLength(10)],
     }),
+    // Honeypot: real users never fill this in — bots do. Silently dropped on submit.
+    honey: new FormControl('', { nonNullable: true }),
   });
 
   async copyEmail(): Promise<void> {
@@ -233,22 +243,57 @@ export class ContactSectionComponent {
     }
   }
 
-  onSubmit(): void {
+  async onSubmit(): Promise<void> {
     if (this.contactForm.invalid) {
       this.contactForm.markAllAsTouched();
       this.toast.warning('Check the highlighted fields', 'Please fill out your name, email, and message.');
       return;
     }
 
+    // Honeypot tripped — drop the message quietly (bots never reach the success path).
+    if (this.contactForm.controls.honey.value.trim() !== '') {
+      this.contactForm.reset();
+      return;
+    }
+
     this.submitting.set(true);
     const senderName = this.contactForm.controls.name.value.trim();
-    setTimeout(() => {
-      this.submitting.set(false);
+    const senderEmail = this.contactForm.controls.email.value.trim();
+
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${this.profile.email}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: senderName,
+          email: senderEmail,
+          message: this.contactForm.controls.message.value.trim(),
+          _subject: `Portfolio message from ${senderName}`,
+          _template: 'table',
+          _captcha: 'false',
+          _replyto: senderEmail,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`FormSubmit responded with ${response.status}`);
+      }
+
       this.contactForm.reset();
       this.toast.success(
         'Note sent',
-        `Thanks ${senderName} — your message has been queued for ${this.profile.brand}.`
+        `Thanks ${senderName} — your message has been sent to ${this.profile.brand}.`
       );
-    }, 650);
+    } catch {
+      this.toast.error(
+        "Couldn't send your message",
+        'Something went wrong on our side. Try again, or copy the email above and reach out directly.'
+      );
+    } finally {
+      this.submitting.set(false);
+    }
   }
 }
