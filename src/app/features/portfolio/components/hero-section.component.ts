@@ -103,9 +103,9 @@ const ORBIT_SLOTS: readonly OrbitSlotConfig[] = [
             </p>
 
             <h1 k-h1 class="text-4xl font-semibold leading-[1.06] tracking-tight sm:text-5xl xl:text-6xl">
-              Crafting
-              <span class="font-serif font-normal italic">lively</span>
-              interfaces with calm architectural poise.
+              Building software that's
+              <span class="font-serif font-normal italic">simple</span>,
+              sturdy, and made for people.
             </h1>
 
             <p k-lead class="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg xl:text-xl">
@@ -163,8 +163,8 @@ const ORBIT_SLOTS: readonly OrbitSlotConfig[] = [
                   [href]="profile.githubUrl"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Visit heyhayann on GitHub"
-                  kTooltip="Open @heyhayann on GitHub"
+                  aria-label="Visit Irish John De Roxas on GitHub"
+                  kTooltip="Open @IrishJohnDeRoxas on GitHub"
                   kTooltipSide="bottom"
                   class="float-gentle group relative block rounded-full border-2 border-border/90 bg-background/80 p-2 shadow-2xl backdrop-blur-sm transition-all duration-300 hover:border-primary/60 hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
@@ -178,7 +178,7 @@ const ORBIT_SLOTS: readonly OrbitSlotConfig[] = [
                   >
                     <k-avatar-image
                       [src]="profile.avatarUrl"
-                      alt="heyhayann GitHub profile picture"
+                      alt="Irish John De Roxas GitHub profile picture"
                       class="transition-transform duration-500 group-hover:scale-105"
                     />
                     <k-avatar-fallback class="font-serif text-3xl italic">

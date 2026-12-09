@@ -26,8 +26,9 @@ describe('App', () => {
     expect(compiled.querySelectorAll('[k-badge], k-card').length).toBe(0);
   });
 
-  it('should define heyhayann portfolio data cleanly', () => {
-    expect(PORTFOLIO_PROFILE.brand).toBe('heyhayann');
-    expect(PORTFOLIO_PROJECTS.length).toBeGreaterThanOrEqual(5);
+  it('should define Irish John De Roxas portfolio data cleanly', () => {
+    expect(PORTFOLIO_PROFILE.brand).toBe('Irish John De Roxas');
+    expect(PORTFOLIO_PROFILE.githubUrl).toBe('https://github.com/IrishJohnDeRoxas');
+    expect(PORTFOLIO_PROJECTS.length).toBeGreaterThanOrEqual(3);
   });
 });

@@ -51,11 +51,11 @@ import { WorkIndexComponent } from './components/work-index.component';
       <footer class="mx-auto max-w-7xl px-6 pb-12 sm:px-10 lg:px-12">
         <hr k-separator class="mb-8" />
         <k-scroll-fade>
-          <div class="flex flex-wrap items-center justify-between gap-4 text-xs text-muted-foreground">
+          <div class="flex flex-wrap items-center justify-between gap-4 text-xs text-foreground">
             <div class="flex items-center gap-3">
               <span class="font-serif text-base italic text-foreground">{{ profile.brand }}</span>
               <span>·</span>
-              <span k-muted>Built with Angular &amp; Kobo UI (Slate)</span>
+              <span>Built with Angular &amp; Kobo UI (Slate)</span>
             </div>
 
             <div class="flex items-center gap-2">

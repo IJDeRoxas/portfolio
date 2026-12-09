@@ -163,16 +163,18 @@ import { ProjectVisualComponent } from './project-visual.component';
             <svg lucideGitBranch [size]="15"></svg>
             <span>Source</span>
           </a>
-          <a
-            k-button
-            variant="default"
-            [href]="project.liveUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span>Visit Live</span>
-            <svg lucideArrowUpRight [size]="15"></svg>
-          </a>
+          @if (project.liveUrl) {
+            <a
+              k-button
+              variant="default"
+              [href]="project.liveUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Visit Live</span>
+              <svg lucideArrowUpRight [size]="15"></svg>
+            </a>
+          }
         </div>
       </k-sheet-footer>
     </k-sheet>

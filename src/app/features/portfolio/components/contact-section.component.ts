@@ -72,7 +72,7 @@ import { RevealOnScrollDirective } from '../directives/reveal-on-scroll.directiv
               Let's build something lively together.
             </h2>
             <p k-p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Whether you need a thoughtful frontend architecture, an interactive prototype, or a sharp design system, drop a note anytime.
+              Whether you need an Angular frontend, a Phoenix LiveView app, a NestJS API, or something that pushes the browser further than it should go — drop a note anytime.
             </p>
           </div>
 
@@ -174,7 +174,7 @@ import { RevealOnScrollDirective } from '../directives/reveal-on-scroll.directiv
               id="contact-message"
               rows="5"
               formControlName="message"
-              placeholder="Tell heyhayann a bit about what you're building, timeline, or goals..."
+              placeholder="Tell Irish a bit about what you're building, timeline, or goals..."
             ></textarea>
             <k-form-hint>Replies usually land within 1–2 business days.</k-form-hint>
             @if (contactForm.controls.message.invalid && contactForm.controls.message.touched) {

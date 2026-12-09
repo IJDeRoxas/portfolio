@@ -1,6 +1,9 @@
-# Heyhayann
+# Irish John De Roxas — Portfolio
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Personal portfolio site built with [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0 and [Kobo UI](https://github.com/bntlyr/kobo-ui).
+
+- **GitHub:** [@IrishJohnDeRoxas](https://github.com/IrishJohnDeRoxas)
+- **Featured project:** [SabioChess](https://sabiochess.com) — free, local-first chess analysis powered by Stockfish WASM
 
 ## Development server
 
