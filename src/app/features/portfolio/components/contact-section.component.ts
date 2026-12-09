@@ -186,7 +186,13 @@ import { RevealOnScrollDirective } from '../directives/reveal-on-scroll.directiv
             ></textarea>
             <k-form-hint>Replies usually land within 1–2 business days.</k-form-hint>
             @if (contactForm.controls.message.invalid && contactForm.controls.message.touched) {
-              <k-form-error>Please include at least 10 characters about your project.</k-form-error>
+              <k-form-error>
+                @if (contactForm.controls.message.hasError('required')) {
+                  Please tell me a bit about your project — this field is required.
+                } @else {
+                  Please include at least 10 characters about your project.
+                }
+              </k-form-error>
             }
           </k-form-field>
 
@@ -196,7 +202,6 @@ import { RevealOnScrollDirective } from '../directives/reveal-on-scroll.directiv
               type="submit"
               variant="default"
               size="lg"
-              [loading]="submitting()"
             >
               <svg lucideSend [size]="15"></svg>
               <span>Send Message</span>
@@ -213,7 +218,6 @@ export class ContactSectionComponent {
   protected readonly profile = PORTFOLIO_PROFILE;
   protected readonly socials = PORTFOLIO_SOCIALS;
   protected readonly copied = signal(false);
-  protected readonly submitting = signal(false);
 
   readonly contactForm = new FormGroup({
     name: new FormControl('', {
@@ -243,7 +247,7 @@ export class ContactSectionComponent {
     }
   }
 
-  async onSubmit(): Promise<void> {
+  onSubmit(): void {
     if (this.contactForm.invalid) {
       this.contactForm.markAllAsTouched();
       this.toast.warning('Check the highlighted fields', 'Please fill out your name, email, and message.');
@@ -256,44 +260,48 @@ export class ContactSectionComponent {
       return;
     }
 
-    this.submitting.set(true);
     const senderName = this.contactForm.controls.name.value.trim();
     const senderEmail = this.contactForm.controls.email.value.trim();
+    const message = this.contactForm.controls.message.value.trim();
 
-    try {
-      const response = await fetch('https://formsubmit.co/ajax/d79baf5831a29bd7b9e5cc59b1b29a04', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          name: senderName,
-          email: senderEmail,
-          message: this.contactForm.controls.message.value.trim(),
-          _subject: `Portfolio message from ${senderName}`,
-          _template: 'table',
-          _captcha: 'false',
-          _replyto: senderEmail,
-        }),
+    // Optimistic send: confirm instantly, deliver in the background.
+    // `keepalive` lets the request finish even if the visitor closes the tab.
+    this.contactForm.reset();
+    this.toast.success(
+      'Note sent',
+      `Thanks ${senderName} — your message has been sent to ${this.profile.brand}.`
+    );
+
+    void fetch('https://formsubmit.co/ajax/d79baf5831a29bd7b9e5cc59b1b29a04', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
+        name: senderName,
+        email: senderEmail,
+        message,
+        _subject: `Portfolio message from ${senderName}`,
+        _template: 'table',
+        _captcha: 'false',
+        _replyto: senderEmail,
+      }),
+      keepalive: true,
+    })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`FormSubmit responded with ${response.status}`);
+        }
+      })
+      .catch(() => {
+        // Background delivery failed — restore the message so it isn't lost,
+        // then let the sender retry or reach out directly.
+        this.contactForm.setValue({ name: senderName, email: senderEmail, message, honey: '' });
+        this.toast.error(
+          "Couldn't deliver your message",
+          'It may not have gone through — try again, or copy the email above and reach out directly.'
+        );
       });
-
-      if (!response.ok) {
-        throw new Error(`FormSubmit responded with ${response.status}`);
-      }
-
-      this.contactForm.reset();
-      this.toast.success(
-        'Note sent',
-        `Thanks ${senderName} — your message has been sent to ${this.profile.brand}.`
-      );
-    } catch {
-      this.toast.error(
-        "Couldn't send your message",
-        'Something went wrong on our side. Try again, or copy the email above and reach out directly.'
-      );
-    } finally {
-      this.submitting.set(false);
-    }
   }
 }
