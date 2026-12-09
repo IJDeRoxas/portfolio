@@ -182,6 +182,7 @@ import { RevealOnScrollDirective } from '../directives/reveal-on-scroll.directiv
               id="contact-message"
               rows="5"
               formControlName="message"
+              [error]="contactForm.controls.message.invalid && contactForm.controls.message.touched"
               placeholder="Tell Irish a bit about what you're building, timeline, or goals..."
             ></textarea>
             <k-form-hint>Replies usually land within 1–2 business days.</k-form-hint>
@@ -218,6 +219,10 @@ export class ContactSectionComponent {
   protected readonly profile = PORTFOLIO_PROFILE;
   protected readonly socials = PORTFOLIO_SOCIALS;
   protected readonly copied = signal(false);
+
+  /** Minimum gap between two sends from this browser (anti double-send). */
+  private static readonly RESEND_COOLDOWN_MS = 10_000;
+  private lastSentAt = 0;
 
   readonly contactForm = new FormGroup({
     name: new FormControl('', {
@@ -266,11 +271,22 @@ export class ContactSectionComponent {
 
     // Optimistic send: confirm instantly, deliver in the background.
     // `keepalive` lets the request finish even if the visitor closes the tab.
+    const now = Date.now();
+    if (now - this.lastSentAt < ContactSectionComponent.RESEND_COOLDOWN_MS) {
+      this.toast.warning(
+        'Just sent one',
+        'Give it a few seconds before sending another message.'
+      );
+      return;
+    }
+    this.lastSentAt = now;
+
     this.contactForm.reset();
-    this.toast.success(
-      'Note sent',
-      `Thanks ${senderName} — your message has been sent to ${this.profile.brand}.`
-    );
+    this.toast.show({
+      title: 'Note sent',
+      description: `Thanks ${senderName} — your message has been sent to ${this.profile.brand}.`,
+      variant: 'default',
+    });
 
     void fetch('https://formsubmit.co/ajax/d79baf5831a29bd7b9e5cc59b1b29a04', {
       method: 'POST',
