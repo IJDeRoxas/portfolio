@@ -261,7 +261,7 @@ export class ContactSectionComponent {
     const senderEmail = this.contactForm.controls.email.value.trim();
 
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${this.profile.email}`, {
+      const response = await fetch('https://formsubmit.co/ajax/d79baf5831a29bd7b9e5cc59b1b29a04', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
