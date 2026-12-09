@@ -1,0 +1,13 @@
+{
+  "$schema": "https://kobo-ui.dev/schema.json",
+  "style": "default",
+  "tailwind": {
+    "css": "src/styles.css",
+    "baseColor": "zinc"
+  },
+  "aliases": {
+    "components": "src/app/components/ui",
+    "utils": "src/app/core/utils",
+    "styles": "src/styles"
+  }
+}

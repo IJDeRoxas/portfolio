@@ -1,0 +1,247 @@
+/* --- Kobo UI Tailwind CSS v4 Configuration --- */
+@import "tailwindcss";
+@source "../node_modules/kobo-ui/fesm2022/kobo-ui.mjs";
+@import "./styles/tokens.css";
+@import "./styles/themes.css";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  /* Sidebar */
+  --color-sidebar: hsl(var(--sidebar-background));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --color-sidebar-primary: hsl(var(--sidebar-primary));
+  --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
+  --color-sidebar-accent: hsl(var(--sidebar-accent));
+  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+  --color-sidebar-border: hsl(var(--sidebar-border));
+  --color-sidebar-ring: hsl(var(--sidebar-ring));
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+}
+
+/* Lively ambient mesh glow using semantic tokens only */
+.slate-ambient-glow {
+  background:
+    radial-gradient(60% 50% at 18% 12%, hsl(var(--muted) / 0.9) 0%, transparent 70%),
+    radial-gradient(45% 45% at 82% 24%, hsl(var(--accent) / 0.75) 0%, transparent 70%);
+}
+
+/* Editorial scroll-reveal animation */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-section.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.float-gentle {
+  animation: floatGentle 5.5s ease-in-out infinite;
+}
+
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.orbit-spin {
+  animation: orbitSpin 26s linear infinite;
+}
+
+.orbit-spin-reverse {
+  animation: orbitSpin 38s linear infinite reverse;
+}
+
+.planet-orbit {
+  animation-name: orbitSpin;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.planet-orbit-cw {
+  animation-direction: normal;
+}
+
+.planet-orbit-ccw {
+  animation-direction: reverse;
+}
+
+@keyframes auraPulse {
+  0%,
+  100% {
+    transform: scale(0.96);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.9;
+  }
+}
+
+.aura-pulse {
+  animation: auraPulse 4.5s ease-in-out infinite;
+}
+
+@keyframes satelliteBob {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.06);
+  }
+}
+
+.satellite-bob {
+  animation: satelliteBob 4.2s ease-in-out infinite;
+}
+
+@keyframes bubbleRisePop {
+  0% {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+  16% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  26% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  90% {
+    opacity: 0.92;
+    transform: scale(1.12);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+}
+
+.bubble-rise-pop {
+  animation-name: bubbleRisePop;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+}
+
+@keyframes marqueeSlide {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeSlide 32s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-section {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .float-gentle,
+  .orbit-spin,
+  .orbit-spin-reverse,
+  .planet-orbit,
+  .aura-pulse,
+  .satellite-bob,
+  .bubble-rise-pop,
+  .marquee-track {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Custom element host layout guarantees for Kobo UI flex/carousel primitives */
+k-carousel-item {
+  display: block;
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+k-resizable-panel {
+  display: flex;
+  flex: 1 1 0%;
+  min-width: 0;
+  height: 100%;
+}
+
+k-resizable-handle {
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+}
+
+.scrollbar-hide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
