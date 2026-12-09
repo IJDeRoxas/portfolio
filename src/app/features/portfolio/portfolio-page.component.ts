@@ -3,7 +3,6 @@ import { LucideArrowUp, LucideMoon, LucideSun } from '@lucide/angular';
 import {
   KButtonDirective,
   KDialogService,
-  KMutedDirective,
   KScrollFade,
   KSeparatorDirective,
   KSheetService,
@@ -31,7 +30,6 @@ import { WorkIndexComponent } from './components/work-index.component';
     ContactSectionComponent,
     KButtonDirective,
     KSeparatorDirective,
-    KMutedDirective,
     KScrollFade,
     LucideArrowUp,
     LucideMoon,
