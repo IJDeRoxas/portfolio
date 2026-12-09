@@ -124,7 +124,8 @@ const ORBIT_SLOTS: readonly OrbitSlotConfig[] = [
                   <span>Copied email</span>
                 } @else {
                   <svg lucideCopy [size]="15"></svg>
-                  <span>{{ profile.email }}</span>
+                  <span class="hidden sm:inline">{{ profile.email }}</span>
+                  <span class="sm:hidden">Copy email</span>
                 }
               </button>
             </div>
@@ -132,11 +133,16 @@ const ORBIT_SLOTS: readonly OrbitSlotConfig[] = [
 
           <!-- Planetary Portrait Stage with Non-Overlapping Concentric Orbits -->
           <div class="flex justify-center lg:col-span-5 lg:justify-end">
+            <!-- Outer box matches the *scaled* visual footprint so the stage
+                 never overflows narrow viewports (scale doesn't shrink layout). -->
             <div
-              class="relative flex h-[504px] w-[504px] shrink-0 scale-[0.66] items-center justify-center sm:scale-[0.86] lg:scale-[0.9] xl:scale-100"
+              class="relative flex aspect-square w-full max-w-[504px] items-center justify-center"
               (mousemove)="onPointerMove($event)"
               (mouseleave)="onPointerLeave()"
             >
+              <div
+                class="relative flex h-[504px] w-[504px] shrink-0 scale-[0.6] items-center justify-center sm:scale-[0.86] lg:scale-[0.9] xl:scale-100"
+              >
               <!-- Breathing radial aura -->
               <div
                 class="aura-pulse pointer-events-none absolute inset-24 rounded-full blur-2xl"
@@ -248,6 +254,7 @@ const ORBIT_SLOTS: readonly OrbitSlotConfig[] = [
                   </div>
                 </div>
               }
+              </div>
             </div>
           </div>
         </div>

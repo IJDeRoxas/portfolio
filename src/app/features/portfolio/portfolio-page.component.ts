@@ -36,7 +36,7 @@ import { WorkIndexComponent } from './components/work-index.component';
     LucideSun,
   ],
   template: `
-    <div class="min-h-screen bg-background text-foreground">
+    <div class="min-h-svh bg-background text-foreground">
       <app-navbar (navigate)="scrollToSection($event)" (openCommand)="openCommandPalette()" />
 
       <main>

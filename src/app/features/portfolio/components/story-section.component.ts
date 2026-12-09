@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import {
   LucideBriefcase,
   LucideCodeXml,
@@ -155,8 +155,8 @@ import { RevealOnScrollDirective } from '../directives/reveal-on-scroll.directiv
             </p>
 
             <k-resizable-panel-group
-              direction="horizontal"
-              class="h-80 w-full overflow-hidden rounded-xl border border-border"
+              [direction]="playgroundDirection()"
+              class="h-[620px] w-full overflow-hidden rounded-xl border border-border sm:h-80"
             >
               <k-resizable-panel class="flex h-full w-full flex-col justify-between bg-background p-6">
                 <div class="space-y-1">
@@ -228,6 +228,21 @@ export class StorySectionComponent {
   readonly activeTab = signal('experience');
   readonly amplitude = signal(68);
   readonly smoothMotion = signal(true);
+
+  /** Playground stacks vertically on phones so the split panels stay usable. */
+  private static readonly NARROW_QUERY = '(max-width: 639px)';
+  private readonly narrowScreen = signal(
+    typeof window !== 'undefined' && window.matchMedia(StorySectionComponent.NARROW_QUERY).matches
+  );
+  protected readonly playgroundDirection = computed(() =>
+    this.narrowScreen() ? 'vertical' : 'horizontal'
+  );
+  constructor() {
+    if (typeof window === 'undefined') return;
+    window
+      .matchMedia(StorySectionComponent.NARROW_QUERY)
+      .addEventListener('change', (event) => this.narrowScreen.set(event.matches));
+  }
 
   protected readonly barFactors = [0.45, 0.72, 0.96, 0.62, 0.88, 0.5, 0.78, 0.4];
 }

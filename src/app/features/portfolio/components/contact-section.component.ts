@@ -83,7 +83,8 @@ import { RevealOnScrollDirective } from '../directives/reveal-on-scroll.directiv
                 <span>Email copied</span>
               } @else {
                 <svg lucideCopy [size]="15"></svg>
-                <span>Copy {{ profile.email }}</span>
+                <span class="hidden sm:inline">Copy {{ profile.email }}</span>
+                <span class="sm:hidden">Copy email</span>
               }
             </button>
           </div>
