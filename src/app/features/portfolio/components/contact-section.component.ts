@@ -194,22 +194,22 @@ import { RevealOnScrollDirective } from '../directives/reveal-on-scroll.directiv
           </div>
 
           <k-form-field [control]="contactForm.controls.message">
-            <label k-label for="contact-message">Project or idea</label>
+            <label k-label for="contact-message">Message</label>
             <textarea
               k-textarea
               id="contact-message"
               rows="5"
               formControlName="message"
               [error]="contactForm.controls.message.invalid && contactForm.controls.message.touched"
-              placeholder="Tell Irish a bit about what you're building, timeline, or goals..."
+              placeholder="Write your message here..."
             ></textarea>
             <k-form-hint>Replies usually land within 1–2 business days.</k-form-hint>
             @if (contactForm.controls.message.invalid && contactForm.controls.message.touched) {
               <k-form-error>
                 @if (contactForm.controls.message.hasError('required')) {
-                  Please tell me a bit about your project — this field is required.
+                  Please write a message — this field is required.
                 } @else {
-                  Please include at least 10 characters about your project.
+                  Please include at least 10 characters in your message.
                 }
               </k-form-error>
             }
